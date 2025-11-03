@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:statemanagement/controllers/countcontroller.dart';
 import 'package:provider/provider.dart';
 import 'package:statemanagement/controllers/logincontroller.dart';
+import 'package:statemanagement/controllers/productcontroller.dart';
 import 'package:statemanagement/views/loginpage.dart';
 
 void main() {
@@ -14,6 +15,7 @@ void main() {
         ChangeNotifierProvider<Logincontroller>(
           create: (_) => Logincontroller(),
         ),
+        ChangeNotifierProvider(create: (_) => ProductController()),
       ],
       child: MyApp(),
     ),

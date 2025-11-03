@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:statemanagement/controllers/logincontroller.dart';
-import 'package:statemanagement/views/counterscreen.dart';
+import 'package:statemanagement/controllers/productcontroller.dart';
+import 'package:statemanagement/views/homescreen.dart';
 
 class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
+  const LoginPage({super.key, BuildContext? context});
 
   @override
   Widget build(BuildContext context) {
@@ -94,17 +95,20 @@ class LoginPage extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () {
-                      context.read<Logincontroller>().login()
-                          ? Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) {
-                                  return Counterscreen();
-                                },
-                              ),
-                            )
-                          : SizedBox();
+                    onPressed: () async {
+                      final productController = context
+                          .read<ProductController>();
+                      final success = await context
+                          .read<Logincontroller>()
+                          .login(context, productController);
+
+                      if (success) {
+                        Navigator.push(
+                          // ignore: use_build_context_synchronously
+                          context,
+                          MaterialPageRoute(builder: (context) => Homescreen()),
+                        );
+                      }
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blueAccent,
